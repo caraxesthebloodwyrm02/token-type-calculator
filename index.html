@@ -955,7 +955,7 @@ function applyAirStyles(pressure, clarity, movement, domColor) {
 
 function renderOutputPanel(dominant, domColor, gate, isAnomaly, boundary, movement, searchResult, strength) {
   const movColor = (movement === 'TURBULENT' || movement === 'STILL') ? TOKEN_COLORS['anomaly'] : movement === 'GUST' ? TOKEN_COLORS['ambient'] : TOKEN_COLORS['transistor'];
-  const anchorColor = TOKEN_COLORS[SCENARIO_LIBRARY[searchResult.scenario].dominant_type.toLowerCase()] || 'var(--text)';
+  const anchorColor = TOKEN_COLORS[SCENARIO_LIBRARY[searchResult.scenario].dominant_type.toLowerCase().replace('_', '-')] || 'var(--text)';
   const firedColor = gate.firedValue === '1' ? TOKEN_COLORS['gate-on'] : gate.firedValue === '0' ? TOKEN_COLORS['anomaly'] : '#606080';
   const set = (id, text, color) => { const el = document.getElementById(id); el.textContent = text; if (color !== undefined) el.style.color = color; };
   set('out-type', TOKEN_LABELS[dominant], domColor);
@@ -1068,7 +1068,7 @@ function compute() {
   const { isAnomaly, anomalyDrift } = deriveAnomaly(boundary.isNoTake, gate.gateState);
   const strength = deriveStrength(totalWeight, anomalyDrift);
   const { pressure, clarity, movement } = deriveAirElement();
-  const fingerprint = { pressure, clarity, movement, dominant_type: dominant.toUpperCase(), is_no_take: boundary.isNoTake };
+  const fingerprint = { pressure, clarity, movement, dominant_type: dominant.toUpperCase().replace('-', '_'), is_no_take: boundary.isNoTake };
   const searchResult = semanticSearch(fingerprint);
   const transformRate = (params.momentum * params.score * (1 - anomalyDrift)).toFixed(2);
 

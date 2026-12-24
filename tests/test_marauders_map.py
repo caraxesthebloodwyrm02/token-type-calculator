@@ -99,3 +99,18 @@ def test_sirius_duality_annotation(monkeypatch):
     assert f"SIRIUS_BLACK={sirius_score:.4f}" in result
     assert f"PADFOOT={padfoot_score:.4f}" in result
     assert f"delta={expected_delta:.4f}" in result
+
+
+def test_hyphenated_dominant_token_matches_library_type(monkeypatch):
+    """Stored token names use hyphens (bio-signal); library types use underscores (BIO_SIGNAL)."""
+    row = {
+        "timestamp_utc": "2026-05-16T12:00:00Z",
+        "dominant": "bio-signal",
+        "air_pressure": 1.0,
+        "air_clarity": 0.0,
+        "air_movement": "TURBULENT",
+        "is_no_take": 1,
+    }
+    monkeypatch.setattr(mm_module, "read_trajectory", lambda limit=10: [row])
+    moony_line = next(line for line in generate_marauders_map().splitlines() if line.strip().startswith("MOONY"))
+    assert moony_line.endswith("1.0000")
