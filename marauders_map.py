@@ -31,7 +31,7 @@ def generate_marauders_map() -> str:
         pressure=latest['air_pressure'],
         clarity=latest['air_clarity'],
         movement=latest['air_movement'],
-        dominant_type=latest['dominant'].upper(),
+        dominant_type=latest['dominant'].upper().replace('-', '_'),
         is_no_take=bool(latest['is_no_take'])
     )
 
