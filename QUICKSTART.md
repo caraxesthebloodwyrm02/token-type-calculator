@@ -8,9 +8,7 @@ You do not need to install anything to use it.
 
 ## Open it
 
-**On the web:** <https://caraxesthebloodwyrm02.github.io/token-type-calculator/>
-
-**Locally (if the link is not up yet):** clone the repo and open `index.html` in a recent browser (Chrome 111+, Firefox 113+, Safari 16.2+). No server, no install, no terminal.
+Clone the repo and open `index.html` in a recent browser (Chrome 111+, Firefox 113+, Safari 16.2+). No server, no install, no terminal.
 
 ---
 
